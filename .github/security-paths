@@ -1,0 +1,20 @@
+# Reads untrusted disc images and metadata, and moves or deletes user files
+beetsplug/_sacd_discimage.py   # parses DVD-Audio/Video and Blu-ray disc images (UDF structures)
+beetsplug/_sacd_tags.py        # reads and merges tag files from sacdfs (TOML) into the library
+beetsplug/_sacd_migrate.py     # works out where library files move to (path decisions)
+beetsplug/sacd.py              # the plugin: imports images, can delete the source ISO after import and remove folders
+# Promises to users
+SECURITY.md                    # reporting and support promises
+# DECISION 2 (pipeline files): delete this block if a separate rule already reviews pipeline changes
+.github/workflows/workflow.yml # builds and publishes to PyPI (trusted publishing)
+.github/workflows/ci.yml       # the required checks themselves
+.github/workflows/fuzz.yml     # fuzzing of the disc-image parser
+# DECISION 1 (dependencies): only if you want hash-pinned lock files to need two approvals; recommended: no
+locks/**                       # hash-pinned dependency sets for tests and fuzzing
+# The checks themselves (DRAFT, added by the pipeline setup)
+.github/workflows/security-approvals.yml
+.github/workflows/auto-tag.yml
+.github/scripts/security_approvals.py
+.github/scripts/auto_tag.py
+.github/security-paths
+.github/security-reviewers
