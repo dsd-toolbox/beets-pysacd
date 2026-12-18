@@ -20,7 +20,7 @@ The tests build synthetic SACD images with pysacd's test generator
 (`tests/sacdgen.py` in the pysacd source tree, found through `PYSACD_TESTS`,
 default `../pysacd/tests`) and import them into a throwaway beets library. CI checks out the
 pysacd tag that matches the installed pysacd; if a test fails locally against pysacd's master
-branch, do the same (<!-- facts:release repo=dsd-toolbox/pysacd fmt="`git -C ../pysacd checkout {tag}` for pysacd {version}" -->`git -C ../pysacd checkout v0.5.5` for pysacd 0.5.5<!-- /facts -->).
+branch, do the same (<!-- facts:release repo=dsd-toolbox/pysacd fmt="`git -C ../pysacd checkout {tag}` for pysacd {version}" -->`git -C ../pysacd checkout v0.6.0` for pysacd 0.6.0<!-- /facts -->).
 MusicBrainz is mocked with a hybrid release whose media share recordings, so
 the tests need no network. DVD and Blu-ray images for the cataloguing tests
 come from `tests/discgen.py`, which writes minimal UDF and ISO 9660 file
